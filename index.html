@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f8b8d'/%3E%3Cpath fill='%23fff' d='M12 6h8v6h6v8h-6v6h-8v-6H6v-8h6z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy Tutorials | PEBC MCQ Exam Preparation</title>
+<meta name="description" content="Video tutorials and downloadable practice exams for pharmacists preparing for the PEBC multiple choice question exam in Canada.">
+<style>
+  :root{
+    --navy:#0b2a4a;
+    --teal:#0f8b8d;
+    --teal-dark:#0a6e70;
+    --mint:#e6f4f4;
+    --ink:#1d2733;
+    --muted:#5b6876;
+    --line:#d9e2ea;
+    --bg:#f6f9fb;
+    --white:#fff;
+    --red:#d62828;
+    --radius:14px;
+    --shadow:0 6px 20px rgba(11,42,74,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--teal-dark)}
+  .container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h1,h2,h3{line-height:1.2;color:var(--navy)}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:12px}
+  .section-intro{color:var(--muted);max-width:640px;margin-bottom:36px}
+  .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;color:var(--teal-dark);margin-bottom:10px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s;text-align:center}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-outline{border-color:#fff;color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.12)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#b01f1f}
+
+  /* Header / CSS-only mobile nav */
+  header{position:sticky;top:0;z-index:50;background:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.2rem}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--teal);display:grid;place-items:center;font-size:1.2rem;line-height:1}
+  .nav-links{display:flex;gap:26px;list-style:none}
+  .nav-links a{color:#d7e3ee;text-decoration:none;font-weight:600;font-size:.95rem}
+  .nav-links a:hover{color:#fff}
+  #nav-toggle{display:none}
+  .burger{display:none;cursor:pointer;width:40px;height:40px;position:relative}
+  .burger span,.burger span::before,.burger span::after{content:"";position:absolute;left:8px;width:24px;height:3px;background:#fff;border-radius:2px;transition:.2s}
+  .burger span{top:19px}
+  .burger span::before{top:-8px;left:0}
+  .burger span::after{top:8px;left:0}
+
+  /* Hero */
+  /* BACKGROUND IMAGE PLACEHOLDER: save your image as "hero-background.jpg" in the same folder as this file,
+     or change the file name below. A dark overlay keeps the text readable. Until an image is added, the blue gradient shows. */
+  .hero{--hero-image:url("hero-background.jpg");background-color:var(--navy);background-image:linear-gradient(135deg,rgba(11,42,74,.9) 0%,rgba(18,74,110,.82) 60%,rgba(15,139,141,.75) 130%),var(--hero-image);background-size:cover;background-position:center;color:#fff;padding:96px 0 88px}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,6vw,3.6rem);max-width:760px;margin-bottom:18px}
+  .hero p{font-size:1.15rem;max-width:620px;color:#dbe8f2;margin-bottom:30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px;max-width:640px}
+  .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:16px}
+  .stat strong{display:block;font-size:1.4rem}
+  .stat span{font-size:.85rem;color:#cfe0ee}
+
+  /* Features */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .icon{width:48px;height:48px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* Videos */
+  #videos{background:var(--white)}
+  .video-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .video-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--teal));overflow:hidden}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb .fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:700;padding:16px;text-align:center}
+  .play{position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;background:var(--red);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .play::after{content:"";position:absolute;left:25px;top:12px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+  .video-info{padding:16px 18px 20px}
+  .video-info h3{font-size:1.02rem;margin-bottom:6px}
+  .video-info p{font-size:.9rem;color:var(--muted)}
+  .center{text-align:center;margin-top:36px}
+  .video-single{max-width:520px;margin:0 auto}
+
+  /* Exams */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
+  .plan.featured{border:2px solid var(--teal);transform:translateY(-8px)}
+  .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:.75rem;font-weight:700;padding:4px 14px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:1.25rem}
+  .plan .desc{color:var(--muted);font-size:.93rem;margin:6px 0 16px}
+  .price{font-size:2.4rem;font-weight:800;color:var(--navy);margin-bottom:4px}
+  .price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .plan ul{list-style:none;margin:18px 0 26px;flex:1}
+  .plan li{padding:7px 0 7px 28px;position:relative;font-size:.95rem;border-bottom:1px dashed var(--line)}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+  .note{margin-top:28px;font-size:.88rem;color:var(--muted);text-align:center}
+
+  /* How it works */
+  #how{background:var(--white)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  .step{padding:26px;border-radius:var(--radius);background:var(--mint);position:relative}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+  .step h3{font-size:1.1rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.95rem}
+
+  /* FAQ - native details, no JS */
+  .faq{max-width:760px}
+  details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--teal)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:var(--muted);font-size:.96rem}
+
+  /* Contact */
+  #contact{background:var(--navy);color:#fff;text-align:center}
+  #contact h2{color:#fff}
+  #contact p{color:#cfe0ee;max-width:520px;margin:0 auto 24px}
+  .email-link{display:inline-block;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:800;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:16px 30px;border-radius:999px;word-break:break-all}
+  .email-link:hover{background:var(--teal)}
+
+  footer{background:#071c33;color:#9fb4c8;font-size:.85rem;padding:28px 0;text-align:center}
+  footer p{max-width:800px;margin:0 auto 6px;padding:0 20px}
+
+
+  /* Free exam banner */
+  .free-exam{background:linear-gradient(135deg,var(--navy),#124a6e);color:#fff;border-radius:var(--radius);padding:32px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--shadow)}
+  .free-exam h3{color:#fff;font-size:1.5rem;margin-bottom:8px}
+  .free-exam p{color:#dbe8f2;max-width:560px}
+  .free-exam .tag{display:inline-block;background:var(--teal);color:#fff;font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+  .free-exam .btn{white-space:nowrap;background:#fff;color:var(--navy)}
+  .free-exam .btn:hover{background:var(--mint)}
+
+  /* Coaching */
+  #coaching{background:var(--white)}
+  .coach-box{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;background:var(--mint);border-radius:var(--radius);padding:40px}
+  .coach-box ul{list-style:none;margin:18px 0 0}
+  .coach-box li{padding:6px 0 6px 28px;position:relative}
+  .coach-box li::before{content:"✓";position:absolute;left:0;color:var(--teal-dark);font-weight:800}
+  .coach-price{background:#fff;border-radius:var(--radius);padding:30px;text-align:center;box-shadow:var(--shadow)}
+  .coach-price .amount{font-size:3rem;font-weight:800;color:var(--navy);line-height:1}
+  .coach-price .amount small{font-size:1rem;font-weight:600;color:var(--muted)}
+  .coach-price p{color:var(--muted);margin:10px 0 22px;font-size:.95rem}
+  .coach-price .btn{display:block}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .grid-3,.price-grid,.steps{grid-template-columns:1fr}
+    .plan.featured{transform:none}
+    section{padding:56px 0}
+    .free-exam{flex-direction:column;align-items:flex-start;padding:26px}
+    .free-exam .btn{width:100%}
+    .coach-box{grid-template-columns:1fr;padding:26px}
+  }
+  @media (max-width:760px){
+    .burger{display:block}
+    .nav-links{position:absolute;top:64px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+    .nav-links li a{display:block;padding:14px 20px;border-top:1px solid rgba(255,255,255,.08)}
+    #nav-toggle:checked ~ .nav-links{max-height:360px}
+    #nav-toggle:checked ~ .burger span{background:transparent}
+    #nav-toggle:checked ~ .burger span::before{top:0;transform:rotate(45deg);background:#fff}
+    #nav-toggle:checked ~ .burger span::after{top:0;transform:rotate(-45deg);background:#fff}
+    .hero{padding:64px 0 60px}
+    .stats{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span> Pharmacy Tutorials</a>
+    <input type="checkbox" id="nav-toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+    <ul class="nav-links">
+      <li><a href="#about">Why Us</a></li>
+      <li><a href="#videos">Free Questions</a></li>
+      <li><a href="#exams">Practice Exams</a></li>
+      <li><a href="#coaching">Coaching</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <span class="eyebrow" style="color:#8fe0e1">PEBC Qualifying Exam Part I (MCQ)</span>
+      <h1>Pass the PEBC multiple choice exam with confidence.</h1>
+      <p>Free practice questions on YouTube and downloadable practice exams built for pharmacists preparing for licensure in Canada.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="exam.html">Take the Exam &amp; Get Your Report</a>
+        <a class="btn btn-outline" href="#videos">Free Questions on YouTube</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>Free</strong><span>YouTube practice questions</span></div>
+        <div class="stat"><strong>100 Qs</strong><span>Exam + strengths report</span></div>
+        <div class="stat"><strong>Instant</strong><span>PDF download</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <span class="eyebrow">Why Pharmacy Tutorials</span>
+      <h2>Study smarter, not just longer</h2>
+      <p class="section-intro">Preparing for the multiple choice exam is about understanding concepts and practising the question format. We focus on both.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🎥</div>
+          <h3>Free Practice Questions</h3>
+          <p>Work through free multiple choice questions with explained answers on our YouTube channel.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>Realistic Practice Exams</h3>
+          <p>Multiple choice questions written in the style of the exam, with explained answers so every mistake becomes a lesson.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>Study Anywhere</h3>
+          <p>Download once and study on your phone, tablet or laptop, whether you're on break or at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section id="videos">
+    <div class="container">
+      <span class="eyebrow">YouTube Channel</span>
+      <h2>Free practice questions on YouTube</h2>
+      <p class="section-intro">Watch a free practice question video from our YouTube channel.</p>
+
+      <!--
+        HOW TO EDIT: Replace VIDEO_ID with the ID from your YouTube video URL
+        (the part after "v=" in https://www.youtube.com/watch?v=VIDEO_ID).
+        The thumbnail loads automatically. Replace the title and description too.
+      -->
+      <div class="video-single">
+        <a class="video-card" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener">
+          <div class="thumb">
+            <span class="fallback">Video preview</span>
+            <img src="https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg" alt="Video thumbnail: free practice questions" loading="lazy">
+            <span class="play"></span>
+          </div>
+          <div class="video-info">
+            <h3>Free Practice Questions</h3>
+            <p>Free multiple choice questions with explained answers.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMS -->
+  <section id="exams">
+    <div class="container">
+      <span class="eyebrow">Downloadable Practice Exams</span>
+      <h2>Practise in the exam format</h2>
+      <p class="section-intro">Purchase a PDF exam pack and download it immediately. Each exam includes answer keys with explanations.</p>
+
+
+      <div class="free-exam">
+        <div>
+          <span class="tag">Exam + Report</span>
+          <h3>100-Question Exam with Your Strengths &amp; Areas for Improvement Report</h3>
+          <p>Answer 100 multiple choice questions across 10 practice areas. Afterward, a personalized report is emailed to you showing your strengths and the areas where you need to improve.</p>
+        </div>
+        <a class="btn" href="exam.html">Take the Exam &amp; Get Your Report</a>
+      </div>
+
+      <!--
+        HOW TO EDIT: Replace each "#" in the Buy buttons with your payment link
+        (for example a Stripe Payment Link, PayPal button link, or Gumroad product URL).
+        Prices and contents below are examples; change them to match your products.
+      -->
+      <div class="price-grid">
+        <div class="plan">
+          <h3>Single Practice Exam</h3>
+          <p class="desc">A great way to test your knowledge on a single sitting.</p>
+          <div class="price">$39 <small>CAD</small></div>
+          <ul>
+            <li>1 full-length MCQ exam</li>
+            <li>Answer key included</li>
+            <li>Explained rationales</li>
+            <li>Instant PDF download</li>
+          </ul>
+          <a class="btn btn-primary" href="#" rel="noopener">Buy Now</a>
+        </div>
+
+        <div class="plan featured">
+          <span class="badge">Most Popular</span>
+          <h3>Exam Bundle</h3>
+          <p class="desc">Build stamina and track your progress across multiple exams.</p>
+          <div class="price">$99 <small>CAD</small></div>
+          <ul>
+            <li>3 full-length MCQ exams</li>
+            <li>Answer keys included</li>
+            <li>Explained rationales</li>
+            <li>Instant PDF download</li>
+          </ul>
+          <a class="btn btn-primary" href="#" rel="noopener">Buy Bundle</a>
+        </div>
+
+        <div class="plan">
+          <h3>Complete Prep Pack</h3>
+          <p class="desc">Everything you need for final review before exam day.</p>
+          <div class="price">$179 <small>CAD</small></div>
+          <ul>
+            <li>6 full-length MCQ exams</li>
+            <li>Answer keys included</li>
+            <li>Explained rationales</li>
+            <li>Instant PDF download</li>
+          </ul>
+          <a class="btn btn-primary" href="#" rel="noopener">Buy Complete Pack</a>
+        </div>
+      </div>
+      <p class="note">Secure checkout. Digital products are delivered by download after purchase.</p>
+    </div>
+  </section>
+
+  <!-- COACHING -->
+  <section id="coaching">
+    <div class="container">
+      <span class="eyebrow">One-on-One Coaching</span>
+      <h2>Work directly with a registered Canadian pharmacist</h2>
+      <p class="section-intro">Get personalized guidance built around your exam results and your study schedule.</p>
+      <div class="coach-box">
+        <div>
+          <h3 style="font-size:1.3rem">What you get</h3>
+          <ul>
+            <li>One-on-one sessions with a registered Canadian pharmacist</li>
+            <li>A focus on the weak areas identified in your practice exam report</li>
+            <li>Walk-throughs of difficult questions and exam strategy</li>
+            <li>Book as many hours as you need</li>
+          </ul>
+        </div>
+        <div class="coach-price">
+          <div class="amount">$75 <small>CAD / hour</small></div>
+          <p>Pay per hour. No long-term commitment.</p>
+          <!-- Replace # with your booking or payment link (e.g. Calendly, Stripe Payment Link, or Square Appointments) -->
+          <a class="btn btn-primary" href="#" rel="noopener">Sign Up for Coaching</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <span class="eyebrow">How It Works</span>
+      <h2>Get started in three steps</h2>
+      <p class="section-intro">From purchase to practice in just a few minutes.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Choose your exam</h3>
+          <p>Pick a single exam, a bundle, or the complete pack that fits your study plan.</p>
+        </div>
+        <div class="step">
+          <h3>Download instantly</h3>
+          <p>After checkout you receive a download link for your PDF files.</p>
+        </div>
+        <div class="step">
+          <h3>Practise and review</h3>
+          <p>Work through the questions, then review the explained answers to close your knowledge gaps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+      <p class="section-intro">Quick answers to common questions.</p>
+      <div class="faq">
+        <details>
+          <summary>Who is this website for?</summary>
+          <p>Pharmacists preparing for the multiple choice question portion of the PEBC Qualifying Examination in Canada.</p>
+        </details>
+        <details>
+          <summary>How do I receive my exams after purchase?</summary>
+          <p>Your download link is provided at checkout and sent to your email, so you can save the files to any device.</p>
+        </details>
+        <details>
+          <summary>Are the YouTube questions free?</summary>
+          <p>Yes. Our YouTube channel offers free practice questions. Downloadable full-length exams are sold separately.</p>
+        </details>
+        <details>
+          <summary>How does the exam and report work?</summary>
+          <p>Enter your name and email, answer 100 multiple choice questions, and submit. You'll see your results immediately, and a report showing your strengths and areas for improvement is emailed to you.</p>
+        </details>
+        <details>
+          <summary>How does coaching work?</summary>
+          <p>Coaching is $75 CAD per hour with a registered Canadian pharmacist. Use the sign-up button in the Coaching section to book.</p>
+        </details>
+        <details>
+          <summary>Do the exams guarantee a pass?</summary>
+          <p>No. Our materials are study aids designed to help you practise and identify areas to review. Results depend on your preparation.</p>
+        </details>
+        <details>
+          <summary>Can I print the exams?</summary>
+          <p>Yes, files are standard PDFs for your personal study use. Please don't share or resell them.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <span class="eyebrow" style="color:#8fe0e1">Contact</span>
+      <h2>Questions? Get in touch</h2>
+      <p>Have a question about our exams or free questions? Send us an email and we'll get back to you.</p>
+      <!-- Replace with your email address -->
+      <a class="email-link" href="mailto:info@yourdomain.com">info@yourdomain.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Pharmacy Tutorials. All rights reserved.</p>
+  <p>Pharmacy Tutorials is an independent study resource and is not affiliated with or endorsed by the Pharmacy Examining Board of Canada (PEBC).</p>
+</footer>
+
+</body>
+</html>
