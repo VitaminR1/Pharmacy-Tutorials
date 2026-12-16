@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f8b8d'/%3E%3Cpath fill='%23fff' d='M12 6h8v6h6v8h-6v6h-8v-6H6v-8h6z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEBC MCQ Practice Exam | Pharmacy Tutorials</title>
+<meta name="description" content="A 100-question multiple choice practice exam for pharmacists preparing for the PEBC exam in Canada, with a personalized strengths and weaknesses report.">
+<style>
+  :root{--navy:#0b2a4a;--teal:#0f8b8d;--teal-dark:#0a6e70;--mint:#e6f4f4;--ink:#1d2733;--muted:#5b6876;--line:#d9e2ea;--bg:#f6f9fb;--white:#fff;--red:#d62828;--green:#2a9d5c;--amber:#e09f1f;--radius:14px;--shadow:0 6px 20px rgba(11,42,74,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .container{width:100%;max-width:820px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#fff}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1100px;margin:0 auto;padding:0 20px}
+  .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+  .back{color:#d7e3ee;text-decoration:none;font-weight:600;font-size:.92rem}
+  .back:hover{color:#fff}
+  main{padding:40px 0 70px}
+  h1{color:var(--navy);font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin-bottom:10px}
+  h2{color:var(--navy);font-size:1.35rem;margin-bottom:10px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:20px}
+  .muted{color:var(--muted)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;text-decoration:none;text-align:center}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  label.field{display:block;font-weight:700;margin:16px 0 6px;color:var(--navy)}
+  input[type=text],input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+  input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:.93rem;color:var(--muted)}
+  .check input{margin-top:5px}
+  ul.info{margin:12px 0 0 20px;color:var(--muted)}
+  ul.info li{margin-bottom:4px}
+  .hidden{display:none}
+  .notice{background:var(--mint);border-left:4px solid var(--teal);border-radius:8px;padding:12px 16px;font-size:.9rem;margin-top:18px}
+
+  /* Quiz */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-weight:700;color:var(--navy);font-size:.95rem}
+  .progress{height:10px;background:#dfe9f1;border-radius:6px;overflow:hidden;margin-bottom:20px}
+  .progress div{height:100%;background:var(--teal);width:0;transition:width .25s}
+  .cat-tag{display:inline-block;background:var(--mint);color:var(--teal-dark);font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+  .qtext{font-size:1.15rem;font-weight:600;margin-bottom:18px;color:var(--navy)}
+  .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:2px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--teal)}
+  .opt.sel{border-color:var(--teal);background:var(--mint)}
+  .opt input{margin-top:5px;accent-color:var(--teal)}
+  .opt span.letter{font-weight:800;color:var(--teal-dark);min-width:18px}
+  .nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+  details.navgrid{margin-top:20px}
+  details.navgrid summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+  .grid button{padding:6px 0;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:600;font-family:inherit}
+  .grid button.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .grid button.cur{outline:2px solid var(--navy)}
+
+  /* Results */
+  #reportBox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow-x:auto}
+  .status{padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:.95rem}
+  .status.ok{background:#e4f6ec;color:#1b6b40}
+  .status.warn{background:#fff4dc;color:#7a5400}
+  .status.pending{background:var(--mint);color:var(--teal-dark)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+  footer{background:#071c33;color:#9fb4c8;font-size:.82rem;padding:22px 20px;text-align:center}
+
+  @media (max-width:560px){
+    .card{padding:20px}
+    .grid{grid-template-columns:repeat(5,1fr)}
+    .btn{width:100%}
+    .nav-row .btn{width:calc(50% - 6px)}
+    .nav-row .btn.full{width:100%}
+  }
+  @media print{
+    header,footer,.actions,.status,#startScreen,#quizScreen,.no-print{display:none!important}
+    body{background:#fff}
+    #reportBox{border:none;box-shadow:none;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>Pharmacy Tutorials</a>
+    <a class="back" href="index.html">← Back to website</a>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+  <!-- START SCREEN -->
+  <section id="startScreen">
+    <h1>PEBC MCQ Practice Exam</h1>
+    <p class="muted" style="margin-bottom:22px">100 multiple choice questions across 10 pharmacy practice areas. When you finish, you'll get a personalized report showing your strengths and the areas to work on, and a copy is emailed to you.</p>
+
+    <form id="startForm" class="card" novalidate>
+      <h2>Before you begin</h2>
+      <label class="field" for="name">Your name</label>
+      <input type="text" id="name" autocomplete="name" required>
+      <label class="field" for="email">Email address (your report will be sent here)</label>
+      <input type="email" id="email" autocomplete="email" required>
+      <label class="check">
+        <input type="checkbox" id="consent" required>
+        <span>I agree to have my name, email and exam results used to generate and send my report.</span>
+      </label>
+      <p id="formError" class="hidden" style="color:var(--red);font-weight:600;margin-bottom:10px"></p>
+      <button type="submit" class="btn btn-primary">Start Exam</button>
+
+      <ul class="info">
+        <li>100 questions, one at a time. You can go back and change answers before you finish.</li>
+        <li>No time limit is enforced. Aim for about 90 seconds per question to practise pacing.</li>
+        <li>Correct answers and explanations appear in your report after you submit.</li>
+      </ul>
+      <div class="notice">This is an independent practice exam. It is not an official PEBC exam, and the topic areas are general categories rather than the official blueprint. Verify clinical and legal details against current Canadian references and your provincial regulations.</div>
+    </form>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quizScreen" class="hidden">
+    <div class="topbar">
+      <span id="qCounter">Question 1 of 100</span>
+      <span id="answeredCounter">0 answered</span>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <div class="card">
+      <span class="cat-tag" id="catTag"></span>
+      <p class="qtext" id="qText"></p>
+      <div id="options"></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="prevBtn" type="button">← Previous</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+      </div>
+    </div>
+
+    <details class="navgrid card">
+      <summary>Jump to a question</summary>
+      <div class="grid" id="navGrid"></div>
+    </details>
+
+    <div style="text-align:center">
+      <button class="btn btn-ghost" id="submitEarly" type="button">Submit exam now</button>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="resultScreen" class="hidden">
+    <div id="emailStatus" class="status pending">Preparing your report…</div>
+    <div id="reportBox"></div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+      <a class="btn btn-ghost" href="index.html#coaching">Get 1-on-1 coaching</a>
+      <a class="btn btn-ghost" href="exam.html">Retake exam</a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  &copy; 2026 Pharmacy Tutorials. Independent study resource, not affiliated with or endorsed by the Pharmacy Examining Board of Canada (PEBC).
+</footer>
+
+<script>
+/* ============================================================
+   EMAIL SETUP (EmailJS, free tier works)
+   1. Create an account at https://www.emailjs.com and add an email service.
+   2. Create a template. Set "To Email" to {{to_email}}, Subject to {{subject}},
+      and put {{{report_html}}} (three braces) in the body. Optionally add {{to_name}}.
+   3. Paste your Service ID, Template ID and Public Key below.
+   ============================================================ */
+const EMAILJS = {
+  serviceId: "YOUR_SERVICE_ID",
+  templateId: "YOUR_TEMPLATE_ID",
+  publicKey: "YOUR_PUBLIC_KEY"
+};
+const SITE_NAME = "Pharmacy Tutorials";
+
+/* ---------------- QUESTION BANK ----------------
+   Format: [categoryIndex, question, CORRECT answer, wrong1, wrong2, wrong3, explanation]
+   Answer order is shuffled for each attempt. Review all content for accuracy
+   against current references before publishing. */
+const CATS = [
+  "Cardiovascular",
+  "Endocrine & Diabetes",
+  "Infectious Disease",
+  "Respiratory & Allergy",
+  "CNS, Mental Health & Pain",
+  "GI & Renal",
+  "Pharmacy Calculations",
+  "Pharmacology & Pharmacokinetics",
+  "Canadian Law, Ethics & Practice",
+  "Self-Care & Special Populations"
+];
+
+const RAW = [
+/* ---- 0 Cardiovascular ---- */
+[0,"A 58-year-old with type 2 diabetes and albuminuria has a blood pressure of 152/92 mmHg. Which is the most appropriate initial antihypertensive?","Ramipril","Atenolol","Doxazosin","Hydralazine","ACE inhibitors or ARBs are preferred in diabetes with albuminuria because they lower BP and slow progression of kidney disease."],
+[0,"Which adverse effect most commonly leads to switching an ACE inhibitor to an angiotensin receptor blocker?","Persistent dry cough","Hypoglycemia","Bradycardia","Ankle edema","ACE inhibitors raise bradykinin, causing a dry cough in some patients. ARBs rarely cause this."],
+[0,"Which drug is most likely to increase the INR of a patient who is stable on warfarin?","Trimethoprim-sulfamethoxazole","Rifampin","Carbamazepine","Phenobarbital","TMP-SMX inhibits warfarin metabolism and raises INR. Rifampin, carbamazepine and phenobarbital are enzyme inducers that lower it."],
+[0,"A patient with a mechanical mitral heart valve needs long-term anticoagulation. Which is the most appropriate agent?","Warfarin","Apixaban","Rivaroxaban","Dabigatran","Warfarin is the standard for mechanical valves. DOACs are not recommended in this setting."],
+[0,"Which combination carries the greatest risk of rhabdomyolysis?","Simvastatin and clarithromycin","Rosuvastatin and ezetimibe","Pravastatin and metformin","Atorvastatin and pantoprazole","Clarithromycin strongly inhibits CYP3A4, greatly increasing simvastatin exposure."],
+[0,"Which beta-blocker has proven mortality benefit in heart failure with reduced ejection fraction?","Bisoprolol","Atenolol","Propranolol","Sotalol","Bisoprolol, carvedilol and metoprolol succinate are the evidence-based beta-blockers in HFrEF."],
+[0,"Which medication is contraindicated in a patient who uses nitroglycerin?","Sildenafil","Acetaminophen","Metoprolol","Pantoprazole","PDE-5 inhibitors combined with nitrates can cause severe, life-threatening hypotension."],
+[0,"Which electrolyte abnormality increases the risk of digoxin toxicity?","Hypokalemia","Hypernatremia","Hyperphosphatemia","Hypochloremia","Low potassium increases digoxin binding to the Na+/K+-ATPase pump, raising toxicity risk."],
+[0,"Which adverse effect is most characteristic of amlodipine?","Peripheral edema","Dry cough","Hyperkalemia","Bronchospasm","Dihydropyridine calcium channel blockers commonly cause dose-related peripheral edema."],
+[0,"Which proton pump inhibitor has the least interaction with clopidogrel?","Pantoprazole","Omeprazole","Esomeprazole","Lansoprazole","Omeprazole and esomeprazole inhibit CYP2C19 and may reduce clopidogrel activation. Pantoprazole has minimal effect."],
+
+/* ---- 1 Endocrine & Diabetes ---- */
+[1,"At what eGFR should metformin be discontinued?","Below 30 mL/min/1.73 m²","Below 60 mL/min/1.73 m²","Below 90 mL/min/1.73 m²","Below 15 mL/min/1.73 m² only","Metformin is contraindicated when eGFR falls below 30 because of the risk of lactic acidosis."],
+[1,"Which adverse effect is most commonly associated with SGLT2 inhibitors?","Genital mycotic infections","Pancreatitis","Hyperkalemia","Weight gain","Increased urinary glucose promotes genital yeast infections. SGLT2 inhibitors usually cause modest weight loss."],
+[1,"Semaglutide is contraindicated in patients with a personal or family history of which condition?","Medullary thyroid carcinoma","Gout","Hypertension","Asthma","GLP-1 receptor agonists carry a warning related to thyroid C-cell tumours and are contraindicated with MTC or MEN2."],
+[1,"Which insulin is a long-acting basal analog with no pronounced peak?","Insulin glargine","Insulin NPH","Insulin lispro","Regular insulin","Glargine provides a relatively flat basal profile. NPH has a peak, and lispro and regular are mealtime insulins."],
+[1,"What is the recommended initial treatment for mild to moderate hypoglycemia in a conscious adult?","15 g of fast-acting carbohydrate","50 g of carbohydrate","A high-protein snack","A glucagon injection","Give 15 g of fast-acting carbohydrate, recheck in 15 minutes and repeat if still low."],
+[1,"Which counselling point is most appropriate for levothyroxine?","Take on an empty stomach and separate from calcium and iron","Take together with a calcium supplement","Take with the largest meal of the day","Take only when symptoms are present","Food, calcium and iron reduce levothyroxine absorption, so it should be taken consistently on an empty stomach."],
+[1,"For most adults with type 2 diabetes, what is the usual A1C target recommended by Diabetes Canada?","7.0% or lower","Below 5.0%","9.0% or lower","Below 6.0%","A1C ≤7.0% is the general target to reduce microvascular complications, individualized as needed."],
+[1,"Which agent is most likely to cause hypoglycemia when used as monotherapy?","Gliclazide","Metformin","Sitagliptin","Empagliflozin","Sulfonylureas stimulate insulin secretion regardless of glucose level, so hypoglycemia risk is higher."],
+[1,"Which antithyroid drug is generally preferred in the first trimester of pregnancy?","Propylthiouracil","Methimazole","Radioactive iodine","Levothyroxine","Methimazole is associated with teratogenic effects in early pregnancy, so PTU is usually preferred in the first trimester."],
+[1,"Which counselling point applies to alendronate?","Take with a full glass of plain water and stay upright for at least 30 minutes","Take with milk at bedtime","Take with food and lie down afterwards","Take with coffee to improve absorption","Remaining upright with plenty of water reduces the risk of esophageal irritation."],
+
+/* ---- 2 Infectious Disease ---- */
+[2,"Which is a first-line option for uncomplicated cystitis in a non-pregnant woman?","Nitrofurantoin","Ciprofloxacin","Amoxicillin-clavulanate","Azithromycin","Nitrofurantoin (or TMP-SMX where appropriate) is preferred. Fluoroquinolones are reserved for other situations."],
+[2,"A patient with a history of anaphylaxis to penicillin has streptococcal pharyngitis. Which is the most appropriate option?","Azithromycin","Amoxicillin","Penicillin V potassium","Ampicillin","A macrolide avoids beta-lactam exposure in a patient with IgE-mediated penicillin allergy."],
+[2,"Which antibiotic is most strongly associated with Clostridioides difficile infection?","Clindamycin","Doxycycline","Nitrofurantoin","Vancomycin (oral)","Clindamycin, along with fluoroquinolones and cephalosporins, carries a high risk of C. difficile."],
+[2,"Which product should not be taken at the same time as ciprofloxacin?","Calcium carbonate antacid","Acetaminophen","Loratadine","Pantoprazole","Polyvalent cations such as calcium, iron, magnesium and aluminum chelate fluoroquinolones and reduce absorption."],
+[2,"Rapid intravenous infusion of vancomycin is associated with which reaction?","Vancomycin infusion reaction (flushing and pruritus)","Gray baby syndrome","Disulfiram-like reaction","Serotonin syndrome","Infusing vancomycin too quickly causes histamine release. Slowing the infusion rate helps."],
+[2,"Which counselling point is most appropriate for a patient starting metronidazole?","Avoid alcohol during and shortly after therapy","Take with dairy products to prevent chelation","Stop the medication as soon as symptoms improve","Expect the skin to become very sun-sensitive only after day 14","Alcohol can cause nausea, flushing and other unpleasant reactions during and shortly after metronidazole therapy."],
+[2,"Pyridoxine (vitamin B6) is commonly given with isoniazid to prevent which adverse effect?","Peripheral neuropathy","Hepatic failure","Optic neuritis","Hyperuricemia","Isoniazid interferes with pyridoxine metabolism, leading to peripheral neuropathy."],
+[2,"Which vaccine is contraindicated during pregnancy?","MMR (measles, mumps, rubella)","Inactivated influenza vaccine","Tdap","Hepatitis B vaccine","MMR is a live attenuated vaccine and is not given during pregnancy."],
+[2,"NACI recommends the recombinant zoster vaccine for immunocompetent adults aged:","50 years and older","30 years and older","40 years and older","65 years and older only","The recombinant (non-live) zoster vaccine is recommended in a 2-dose series for adults 50 and older."],
+[2,"Which oral antibiotic is most appropriate for a suspected community-associated MRSA skin abscess?","Trimethoprim-sulfamethoxazole","Cephalexin","Amoxicillin","Cloxacillin","TMP-SMX (or doxycycline) provides MRSA coverage. Beta-lactams do not."],
+
+/* ---- 3 Respiratory & Allergy ---- */
+[3,"Which is a preferred approach for adults with mild asthma according to current Canadian Thoracic Society guidance?","As-needed low-dose ICS-formoterol","As-needed SABA alone","LABA monotherapy","Regular oral prednisone","Current guidance moves away from SABA-only treatment because it does not address airway inflammation."],
+[3,"What should a patient do after using an inhaled corticosteroid inhaler?","Rinse the mouth and spit","Lie down for 10 minutes","Take a deep drink of milk","Use a second dose immediately","Rinsing reduces the risk of oral candidiasis and hoarseness."],
+[3,"Which of the following is a long-acting muscarinic antagonist (LAMA)?","Tiotropium","Salmeterol","Budesonide","Salbutamol","Tiotropium is a LAMA. Salmeterol is a LABA, budesonide is an ICS and salbutamol is a SABA."],
+[3,"Which adverse effects should patients and caregivers watch for with montelukast?","Mood changes, agitation and sleep disturbance","Gingival hyperplasia","Tendon rupture","Hyperkalemia","Health Canada has warned about neuropsychiatric events with montelukast."],
+[3,"Which antihistamine is least likely to cause sedation?","Loratadine","Diphenhydramine","Hydroxyzine","Chlorpheniramine","Second-generation antihistamines such as loratadine cross the blood-brain barrier poorly."],
+[3,"Pseudoephedrine should be avoided or used with caution in patients with:","Uncontrolled hypertension","Seasonal allergies","Mild nasal congestion","Occasional headaches","Pseudoephedrine is a sympathomimetic and can raise blood pressure and heart rate."],
+[3,"Where should an epinephrine auto-injector be administered in anaphylaxis?","Anterolateral thigh","Buttock","Abdomen (subcutaneously)","Upper arm (deltoid) only","The anterolateral thigh gives rapid, reliable absorption and can be used through clothing."],
+[3,"Which statement about long-acting beta-agonists (LABAs) in asthma is correct?","They should be used only together with an inhaled corticosteroid","They are appropriate as rescue therapy alone","They can be used alone for maintenance","They are only used in children","LABA monotherapy in asthma increases the risk of serious events."],
+[3,"For how long should patients generally use topical nasal decongestant sprays such as oxymetazoline?","No more than 3 to 5 days","10 to 14 days","3 weeks","1 month","Longer use can cause rebound congestion (rhinitis medicamentosa)."],
+[3,"Which is first-line for persistent allergic rhinitis?","An intranasal corticosteroid","An oral decongestant","A topical decongestant","A first-generation antihistamine","Intranasal corticosteroids are the most effective single treatment for allergic rhinitis."],
+
+/* ---- 4 CNS, Mental Health & Pain ---- */
+[4,"Which combination increases the risk of serotonin syndrome?","Sertraline and tramadol","Sertraline and acetaminophen","Escitalopram and atorvastatin","Fluoxetine and amoxicillin","Both agents increase serotonergic activity."],
+[4,"Which drug is most likely to increase lithium concentrations?","Ibuprofen","Acetaminophen","Caffeine","Theophylline","NSAIDs reduce renal lithium clearance. Caffeine and theophylline increase lithium excretion."],
+[4,"Which should be considered for most patients starting regular opioid therapy?","A scheduled laxative such as senna or polyethylene glycol","Loperamide","Aluminum hydroxide","Bismuth subsalicylate","Opioid-induced constipation is common and tolerance does not develop, so prophylaxis is recommended."],
+[4,"Which counselling point is most important when dispensing a naloxone kit?","Call 911 even after giving naloxone because it may wear off before the opioid","Naloxone is only needed once and no follow-up is required","Wait to see if the person wakes up before calling for help","Naloxone works for several days","Naloxone's effect can wear off before some opioids, so overdose may return."],
+[4,"Which should generally be avoided for insomnia in older adults?","Benzodiazepines and Z-drugs such as zopiclone","Cognitive behavioural therapy for insomnia","Sleep hygiene counselling","Reducing evening caffeine","Sedative-hypnotics increase risks of falls, fractures and cognitive impairment."],
+[4,"Which monitoring is required for patients taking clozapine?","Absolute neutrophil count","Serum sodium only","Bone density","Thyroid antibodies","Clozapine can cause severe neutropenia, so regular ANC monitoring is mandatory."],
+[4,"Which antidepressant is most associated with discontinuation syndrome?","Paroxetine","Fluoxetine","Mirtazapine","Vortioxetine","Paroxetine has a short half-life and no active metabolites, raising discontinuation risk."],
+[4,"Bupropion is contraindicated in patients with:","A seizure disorder","Hypertension","Asthma","Osteoarthritis","Bupropion lowers the seizure threshold."],
+[4,"Triptans are contraindicated in patients with:","Coronary artery disease","Mild nausea","Seasonal allergies","Osteoporosis","Triptans cause vasoconstriction and should be avoided in ischemic cardiovascular disease."],
+[4,"Lamotrigine concentrations are increased by co-administration of which drug?","Valproate","Carbamazepine","Phenytoin","Rifampin","Valproate inhibits lamotrigine glucuronidation, so lower doses and slower titration are needed to reduce rash risk."],
+
+/* ---- 5 GI & Renal ---- */
+[5,"Long-term proton pump inhibitor therapy is associated with which adverse effect?","Hypomagnesemia","Hyperkalemia","Hypercalcemia","Hypernatremia","Long-term PPI use is associated with low magnesium, vitamin B12 deficiency and increased fracture risk."],
+[5,"Which regimen is bismuth quadruple therapy for H. pylori?","PPI, bismuth, metronidazole and tetracycline","PPI and amoxicillin only","PPI and clarithromycin only","Bismuth and omeprazole only","Bismuth quadruple therapy combines a PPI, bismuth, metronidazole and tetracycline."],
+[5,"Loperamide should be avoided in which situation?","Diarrhea with fever and bloody stools","Mild travellers' diarrhea","Diarrhea with no fever","Chronic irritable bowel syndrome with diarrhea","Slowing gut motility may worsen invasive bacterial infection."],
+[5,"Which OTC analgesic is preferred for a patient with stage 4 chronic kidney disease?","Acetaminophen","Ibuprofen","Naproxen","ASA at anti-inflammatory doses","NSAIDs can reduce renal blood flow and worsen kidney function."],
+[5,"Which drug requires dose adjustment in renal impairment?","Gabapentin","Atorvastatin","Amlodipine","Levothyroxine","Gabapentin is eliminated unchanged by the kidneys and accumulates in renal impairment."],
+[5,"Which combination carries the greatest risk of hyperkalemia?","Ramipril and spironolactone","Amlodipine and atorvastatin","Metoprolol and hydrochlorothiazide","Furosemide and levothyroxine","ACE inhibitors and potassium-sparing diuretics both increase serum potassium."],
+[5,"Which is first-line therapy for mild to moderate ulcerative colitis?","Mesalamine (5-ASA)","Methotrexate","Infliximab as initial therapy for all patients","Long-term oral prednisone","5-ASA agents are first-line for mild to moderate ulcerative colitis."],
+[5,"Ondansetron carries a risk of which cardiac effect?","QT prolongation","Bradycardia only","Hypertensive crisis","Heart block only","Ondansetron can prolong the QT interval, particularly at higher doses or with other QT-prolonging drugs."],
+[5,"Lactulose in hepatic encephalopathy works primarily by:","Reducing intestinal absorption of ammonia","Increasing hepatic urea cycle activity","Binding bile acids","Stimulating gastric emptying","Lactulose acidifies the colon, trapping ammonia as ammonium and promoting its elimination."],
+[5,"Allopurinol significantly increases the toxicity of which drug?","Azathioprine","Metformin","Amlodipine","Pantoprazole","Allopurinol inhibits xanthine oxidase, which metabolizes azathioprine and mercaptopurine. Doses must be greatly reduced or the combination avoided."],
+
+/* ---- 6 Pharmacy Calculations ---- */
+[6,"A 15 kg child is prescribed amoxicillin 40 mg/kg/day divided TID. The suspension is 250 mg/5 mL. How many mL per dose?","4 mL","2 mL","5 mL","8 mL","15 kg × 40 mg = 600 mg/day, ÷ 3 = 200 mg per dose. 200 mg ÷ 50 mg/mL = 4 mL."],
+[6,"1000 mL of IV fluid is ordered to infuse over 8 hours using a set that delivers 15 gtt/mL. What is the rate in drops per minute?","31","21","42","63","1000 × 15 = 15,000 drops ÷ 480 minutes ≈ 31 gtt/min."],
+[6,"How many mL of 70% alcohol are needed to prepare 500 mL of 20% alcohol (adding water to volume)?","143 mL","175 mL","100 mL","286 mL","C1V1 = C2V2: (20 × 500) ÷ 70 ≈ 143 mL."],
+[6,"How many milligrams of drug are in 20 mL of a 0.5% w/v solution?","100 mg","10 mg","50 mg","500 mg","0.5% w/v = 5 mg/mL. 5 mg/mL × 20 mL = 100 mg."],
+[6,"A patient takes 1 tablet twice daily plus 2 tablets at bedtime. How many tablets are needed for 28 days?","112","84","56","140","Daily total = 2 + 2 = 4 tablets. 4 × 28 = 112."],
+[6,"A 70-year-old male weighs 80 kg and has a serum creatinine of 120 µmol/L. What is his estimated CrCl using Cockcroft-Gault (male factor 1.23)?","57 mL/min","38 mL/min","72 mL/min","94 mL/min","(140 − 70) × 80 × 1.23 ÷ 120 = 6888 ÷ 120 ≈ 57 mL/min."],
+[6,"30 g of a 10% cream is mixed with 70 g of a 2% cream. What is the final percentage strength?","4.4%","6.0%","5.2%","8.0%","Drug = 3 g + 1.4 g = 4.4 g in 100 g, so 4.4%."],
+[6,"Heparin 25,000 units in 500 mL is ordered at 1000 units/hour. What is the pump rate?","20 mL/hour","10 mL/hour","25 mL/hour","40 mL/hour","25,000 ÷ 500 = 50 units/mL. 1000 ÷ 50 = 20 mL/hour."],
+[6,"A patient weighing 85 kg is ordered enoxaparin 1 mg/kg. The product is 100 mg/mL. What volume is needed?","0.85 mL","0.5 mL","1.0 mL","0.7 mL","85 mg ÷ 100 mg/mL = 0.85 mL."],
+[6,"A 1:1000 epinephrine solution contains how many mg per mL?","1 mg/mL","0.1 mg/mL","10 mg/mL","0.001 mg/mL","1:1000 means 1 g in 1000 mL, or 1 mg/mL."],
+
+/* ---- 7 Pharmacology & Pharmacokinetics ---- */
+[7,"Which of the following is a strong CYP3A4 inhibitor?","Itraconazole","Rifampin","Phenytoin","St. John's wort","Itraconazole strongly inhibits CYP3A4. Rifampin, phenytoin and St. John's wort are inducers."],
+[7,"Approximately how many half-lives are needed to reach steady state with repeated dosing?","5","1","2","10","About 5 half-lives are needed to reach more than 95% of steady state."],
+[7,"Sublingual administration of a drug avoids which process?","Hepatic first-pass metabolism","Distribution","Renal excretion","Protein binding","Sublingual absorption enters systemic circulation directly, bypassing first-pass metabolism."],
+[7,"What is the bioavailability of an intravenously administered drug?","100%","50%","It varies with food","It depends on first-pass metabolism","IV administration delivers the full dose directly to the circulation."],
+[7,"Which drug exhibits saturable (non-linear) kinetics within its therapeutic range?","Phenytoin","Amoxicillin","Cetirizine","Pantoprazole","Phenytoin metabolism saturates, so small dose increases can cause large concentration increases."],
+[7,"Which drug has a narrow therapeutic index?","Lithium","Amoxicillin","Loratadine","Pantoprazole","Small differences between therapeutic and toxic concentrations require monitoring of lithium levels."],
+[7,"Which drug is a prodrug that requires CYP2D6 activation?","Codeine","Morphine","Lorazepam","Metoprolol","Codeine is converted to morphine by CYP2D6. Variable activity affects efficacy and safety."],
+[7,"Metoprolol works primarily as a:","Selective beta-1 receptor antagonist","Non-selective beta agonist","Alpha-1 antagonist","Calcium channel blocker","Metoprolol selectively blocks cardiac beta-1 receptors, reducing heart rate and contractility."],
+[7,"ACE inhibitors lower blood pressure primarily by:","Blocking conversion of angiotensin I to angiotensin II","Blocking aldosterone receptors","Blocking beta-1 receptors","Opening potassium channels","ACE inhibitors reduce angiotensin II formation, lowering vasoconstriction and aldosterone release."],
+[7,"Warfarin exerts its anticoagulant effect by inhibiting:","Vitamin K epoxide reductase","Factor Xa directly","Thrombin directly","Platelet P2Y12 receptors","Warfarin inhibits VKORC1, reducing synthesis of vitamin K–dependent clotting factors."],
+
+/* ---- 8 Canadian Law, Ethics & Practice ---- */
+[8,"Under the NAPRA National Drug Schedules, Schedule II drugs are:","Available without a prescription but only from the pharmacist, kept out of public reach","Available only with a prescription","Available for self-selection in the pharmacy","Available in any retail store","Schedule II drugs are accessed through the pharmacist, with no self-selection by the public."],
+[8,"Which federal Act regulates narcotics and controlled substances in Canada?","Controlled Drugs and Substances Act","Natural Health Products Act","Canada Consumer Product Safety Act","Patent Act","The CDSA governs the possession, distribution and prescribing of controlled substances."],
+[8,"A pharmacist may disclose a patient's personal health information without consent when:","Required by law, such as a valid court order","An employer asks about an employee's medications","A neighbour is curious about the patient's therapy","The patient's insurer calls without consent","Disclosure without consent is permitted only where legally required or otherwise authorized."],
+[8,"What is the first priority when a pharmacist discovers a dispensing error that has reached the patient?","Ensure patient safety by contacting the patient and prescriber","Wait to see if the patient reports a problem","Assign blame to a technician","Contact the pharmacy's lawyer before the patient","Patient safety comes first, followed by disclosure, documentation and reporting according to policy."],
+[8,"Pharmacists in Canada are regulated by:","Provincial and territorial regulatory authorities","Health Canada alone","The pharmacy owner","The Canadian Pharmacists Association","Provincial and territorial colleges or regulatory bodies license and regulate pharmacists."],
+[8,"A competent patient refuses a recommended therapy. Which ethical principle is most relevant?","Autonomy","Beneficence","Justice","Veracity","Autonomy is the right of competent patients to make informed decisions about their own care."],
+[8,"A pharmacist has a conscientious objection to dispensing a lawful prescription. What should the pharmacist do?","Ensure the patient has timely access to care, such as by referral","Refuse and take no further action","Dispense a different drug without telling the prescriber","Lecture the patient about the decision","Regulators generally require that objections not impede access to care."],
+[8,"Drug Identification Numbers (DINs) are assigned by:","Health Canada","The pharmacist who dispenses the drug","The provincial pharmacy college","The manufacturer alone","Health Canada assigns the DIN to a drug product marketed in Canada."],
+[8,"Where can suspected adverse drug reactions be reported in Canada?","The Canada Vigilance Program","Statistics Canada","The Canada Revenue Agency","The Competition Bureau","Health Canada's Canada Vigilance Program collects reports of suspected adverse reactions."],
+[8,"Which question is open-ended?","How are you taking this medication at home?","Are you taking this once a day?","Do you have any allergies?","Did you understand my instructions?","Open-ended questions invite detailed responses rather than yes or no answers."],
+
+/* ---- 9 Self-Care & Special Populations ---- */
+[9,"Which acne medication is contraindicated in pregnancy because of teratogenicity?","Isotretinoin","Benzoyl peroxide","Topical clindamycin","Azelaic acid","Isotretinoin causes severe birth defects and requires pregnancy prevention."],
+[9,"What daily folic acid dose is generally recommended for a woman planning pregnancy with no additional risk factors?","0.4 mg","4 mg","10 mg","0.04 mg","A dose of 0.4 mg daily is recommended (guidelines allow up to 1.0 mg) starting at least 2 to 3 months before conception."],
+[9,"Levonorgestrel 1.5 mg emergency contraception is most effective when taken:","As soon as possible after unprotected intercourse","On the fifth day after","Only after a missed period","Only with food","Effectiveness declines as time since intercourse increases."],
+[9,"Which drug should be avoided in children with viral illnesses because of the risk of Reye syndrome?","Acetylsalicylic acid (ASA)","Acetaminophen","Ibuprofen","Loratadine","ASA is associated with Reye syndrome in children and adolescents with viral infections."],
+[9,"Which drug is a potentially inappropriate anticholinergic in an 82-year-old patient with dementia?","Oxybutynin","Donepezil","Acetaminophen","Calcium carbonate","Strong anticholinergics worsen cognition and should be avoided in dementia."],
+[9,"Which analgesic is generally considered compatible with breastfeeding?","Ibuprofen","Codeine","Tramadol","ASA 650 mg four times daily","Ibuprofen has low milk transfer. Codeine and tramadol carry infant sedation risks and ASA is avoided at anti-inflammatory doses."],
+[9,"Which is a first-line OTC treatment for head lice?","Permethrin 1%","Oral ivermectin only","Hydrocortisone cream","Tea tree oil","Permethrin 1% lotion (or pyrethrins with piperonyl butoxide) is a standard first-line option."],
+[9,"Which smoking cessation medication is a partial agonist at nicotinic receptors?","Varenicline","Bupropion","Nicotine patch","Nortriptyline","Varenicline partially activates nicotinic receptors and blocks nicotine's reward effect."],
+[9,"Calcium carbonate is best absorbed when taken:","With food","On an empty stomach","With a proton pump inhibitor","At the same time as levothyroxine","Calcium carbonate requires stomach acid for absorption. Calcium citrate does not."],
+[9,"Nitroglycerin patches are typically removed for a nitrate-free interval of about 10 to 12 hours daily to prevent:","Tolerance","Hypertension","Dermatitis only","Tachyphylaxis to beta-blockers","A daily nitrate-free period prevents tolerance to the vasodilating effects."]
+];
+
+/* ---------------- App logic ---------------- */
+let Q = [], answers = [], idx = 0, student = {}, startedAt = null;
+
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function buildExam(){
+  Q = shuffle(RAW.map(r=>({cat:r[0],q:r[1],correct:r[2],opts:shuffle([r[2],r[3],r[4],r[5]]),exp:r[6]})));
+  answers = new Array(Q.length).fill(null);
+  idx = 0;
+}
+
+/* Start form */
+$("startForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name = $("name").value.trim(), email = $("email").value.trim();
+  const err = $("formError");
+  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!name || !okEmail || !$("consent").checked){
+    err.textContent = !name ? "Please enter your name." : (!okEmail ? "Please enter a valid email address." : "Please agree to the consent statement to continue.");
+    err.classList.remove("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  student = {name,email};
+  buildExam();
+  startedAt = Date.now();
+  $("startScreen").classList.add("hidden");
+  $("quizScreen").classList.remove("hidden");
+  window.scrollTo(0,0);
+  renderNavGrid();
+  render();
+});
+
+function render(){
+  const q = Q[idx];
+  $("qCounter").textContent = "Question " + (idx+1) + " of " + Q.length;
+  const answered = answers.filter(a=>a!==null).length;
+  $("answeredCounter").textContent = answered + " answered";
+  $("progressBar").style.width = (answered/Q.length*100) + "%";
+  $("catTag").textContent = CATS[q.cat];
+  $("qText").textContent = q.q;
+  const box = $("options");
+  box.innerHTML = "";
+  q.opts.forEach((o,i)=>{
+    const lab = document.createElement("label");
+    lab.className = "opt" + (answers[idx]===i ? " sel" : "");
+    lab.innerHTML = '<input type="radio" name="opt"' + (answers[idx]===i?" checked":"") + '><span class="letter">'+LETTERS[i]+'.</span><span>'+esc(o)+'</span>';
+    lab.querySelector("input").addEventListener("change",()=>{answers[idx]=i;render();renderNavGrid();});
+    box.appendChild(lab);
+  });
+  $("prevBtn").disabled = idx===0;
+  $("nextBtn").textContent = idx===Q.length-1 ? "Finish exam" : "Next →";
+  renderNavGrid();
+}
+
+function renderNavGrid(){
+  const g = $("navGrid");
+  g.innerHTML = "";
+  Q.forEach((_,i)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = i+1;
+    if(answers[i]!==null) b.classList.add("done");
+    if(i===idx) b.classList.add("cur");
+    b.addEventListener("click",()=>{idx=i;render();window.scrollTo(0,0);});
+    g.appendChild(b);
+  });
+}
+
+$("prevBtn").addEventListener("click",()=>{if(idx>0){idx--;render();window.scrollTo(0,0);}});
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<Q.length-1){idx++;render();window.scrollTo(0,0);}
+  else finish();
+});
+$("submitEarly").addEventListener("click",finish);
+
+window.addEventListener("beforeunload",e=>{
+  if(startedAt && $("resultScreen").classList.contains("hidden")){e.preventDefault();e.returnValue="";}
+});
+
+function finish(){
+  const unanswered = answers.filter(a=>a===null).length;
+  if(unanswered>0 && !confirm("You have " + unanswered + " unanswered question" + (unanswered===1?"":"s") + ". Unanswered questions count as incorrect. Submit anyway?")) return;
+  const minutes = Math.max(1,Math.round((Date.now()-startedAt)/60000));
+  const result = score(minutes);
+  startedAt = null;
+  $("quizScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  window.scrollTo(0,0);
+  const html = reportHTML(result,false);
+  $("reportBox").innerHTML = html;
+  sendEmail(result);
+}
+
+function score(minutes){
+  const cats = CATS.map(n=>({name:n,total:0,correct:0}));
+  const missed = [];
+  let correct = 0;
+  Q.forEach((q,i)=>{
+    cats[q.cat].total++;
+    const picked = answers[i]===null ? null : q.opts[answers[i]];
+    if(picked===q.correct){correct++;cats[q.cat].correct++;}
+    else missed.push({cat:CATS[q.cat],q:q.q,yours:picked,correct:q.correct,exp:q.exp});
+  });
+  cats.forEach(c=>c.pct = Math.round(c.correct/c.total*100));
+  return {correct,total:Q.length,pct:Math.round(correct/Q.length*100),cats,missed,minutes};
+}
+
+function tier(p){
+  if(p>=80) return {label:"Strength",color:"#2a9d5c"};
+  if(p>=60) return {label:"Developing",color:"#e09f1f"};
+  return {label:"Priority for review",color:"#d62828"};
+}
+
+/* Builds the report with inline styles so it renders the same on screen and in email */
+function reportHTML(r,forEmail,maxMissed){
+  const sorted = [...r.cats].sort((a,b)=>b.pct-a.pct);
+  const strengths = sorted.filter(c=>c.pct>=80);
+  const weak = [...r.cats].sort((a,b)=>a.pct-b.pct).filter(c=>c.pct<60);
+  const dev = r.cats.filter(c=>c.pct>=60&&c.pct<80);
+  const overall = tier(r.pct);
+  const F = "font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;";
+  let h = '<div style="'+F+'color:#1d2733;line-height:1.55;max-width:680px;margin:0 auto">';
+  h += '<h2 style="color:#0b2a4a;margin:0 0 4px;font-size:22px">Your PEBC MCQ Practice Exam Report</h2>';
+  h += '<p style="color:#5b6876;margin:0 0 18px">Prepared for '+esc(student.name)+' &middot; '+new Date().toLocaleDateString("en-CA",{year:"numeric",month:"long",day:"numeric"})+' &middot; Time taken: about '+r.minutes+' min</p>';
+
+  h += '<div style="background:#e6f4f4;border-radius:12px;padding:18px 20px;margin-bottom:20px">';
+  h += '<div style="font-size:34px;font-weight:800;color:#0b2a4a">'+r.correct+' / '+r.total+' <span style="font-size:20px;color:'+overall.color+'">('+r.pct+'%)</span></div>';
+  h += '<div style="color:#5b6876">Overall result. This is a practice score and does not predict your result on the official exam.</div></div>';
+
+  h += '<h3 style="color:#0b2a4a;margin:22px 0 10px;font-size:17px">Performance by area</h3>';
+  h += '<table role="presentation" style="width:100%;border-collapse:collapse;'+F+'font-size:14px">';
+  sorted.forEach(c=>{
+    const t = tier(c.pct);
+    h += '<tr><td style="padding:8px 6px;border-bottom:1px solid #e3eaf0;width:38%"><strong>'+esc(c.name)+'</strong><br><span style="color:#5b6876;font-size:12px">'+c.correct+' of '+c.total+' correct</span></td>';
+    h += '<td style="padding:8px 6px;border-bottom:1px solid #e3eaf0"><div style="background:#e3eaf0;border-radius:6px;height:12px"><div style="background:'+t.color+';width:'+Math.max(c.pct,2)+'%;height:12px;border-radius:6px"></div></div></td>';
+    h += '<td style="padding:8px 6px;border-bottom:1px solid #e3eaf0;text-align:right;white-space:nowrap"><strong>'+c.pct+'%</strong><br><span style="color:'+t.color+';font-size:12px;font-weight:700">'+t.label+'</span></td></tr>';
+  });
+  h += '</table>';
+
+  h += '<h3 style="color:#0b2a4a;margin:24px 0 8px;font-size:17px">Where you are excelling</h3>';
+  if(strengths.length){
+    h += '<ul style="margin:0 0 0 20px;padding:0">'+strengths.map(c=>'<li><strong>'+esc(c.name)+'</strong> ('+c.pct+'%)</li>').join("")+'</ul>';
+    h += '<p style="color:#5b6876;margin:6px 0 0">Keep these sharp with occasional mixed practice rather than heavy review.</p>';
+  } else {
+    h += '<p style="color:#5b6876;margin:0">No area reached 80% on this attempt. Your best area was <strong>'+esc(sorted[0].name)+'</strong> ('+sorted[0].pct+'%), a good foundation to build on.</p>';
+  }
+
+  h += '<h3 style="color:#0b2a4a;margin:24px 0 8px;font-size:17px">Where you are struggling</h3>';
+  if(weak.length){
+    h += '<ul style="margin:0 0 0 20px;padding:0">'+weak.map(c=>'<li><strong>'+esc(c.name)+'</strong> ('+c.pct+'%): review the missed questions below and revisit this topic in your references.</li>').join("")+'</ul>';
+  } else {
+    h += '<p style="color:#5b6876;margin:0">No area fell below 60%. Nice work.</p>';
+  }
+  if(dev.length){
+    h += '<p style="margin:10px 0 0"><strong>Developing:</strong> '+dev.map(c=>esc(c.name)+' ('+c.pct+'%)').join(", ")+'. A little focused review should move these into strengths.</p>';
+  }
+
+  h += '<h3 style="color:#0b2a4a;margin:24px 0 8px;font-size:17px">Suggested next steps</h3>';
+  h += '<ol style="margin:0 0 0 20px;padding:0">';
+  h += '<li>Read through each missed question below and its explanation.</li>';
+  if(weak.length) h += '<li>Spend most of your next study sessions on <strong>'+esc(weak.slice(0,3).map(c=>c.name).join(", "))+'</strong>.</li>';
+  h += '<li>Retake a fresh set of practice questions in 1 to 2 weeks and compare your area scores.</li>';
+  h += '<li>Consider one-on-one coaching to work through your weakest areas with a registered Canadian pharmacist.</li>';
+  h += '</ol>';
+
+  h += '<h3 style="color:#0b2a4a;margin:26px 0 8px;font-size:17px">Questions to review ('+r.missed.length+')</h3>';
+  if(!r.missed.length){
+    h += '<p style="color:#5b6876">You answered every question correctly.</p>';
+  } else {
+    const list = (forEmail && maxMissed!=null) ? r.missed.slice(0,maxMissed) : r.missed;
+    list.forEach((m,i)=>{
+      h += '<div style="border:1px solid #e3eaf0;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14px">';
+      h += '<div style="color:#0a6e70;font-size:12px;font-weight:700;margin-bottom:4px">'+esc(m.cat)+'</div>';
+      h += '<div style="font-weight:600;margin-bottom:6px">'+(i+1)+'. '+esc(m.q)+'</div>';
+      h += '<div style="color:#d62828">Your answer: '+(m.yours===null?'<em>not answered</em>':esc(m.yours))+'</div>';
+      h += '<div style="color:#1b6b40"><strong>Correct answer: '+esc(m.correct)+'</strong></div>';
+      h += '<div style="color:#5b6876;margin-top:4px">'+esc(m.exp)+'</div></div>';
+    });
+    if(list.length<r.missed.length){
+      h += '<p style="color:#5b6876">Showing the first '+list.length+' of '+r.missed.length+' missed questions. The complete list is on your results page.</p>';
+    }
+  }
+  h += '<p style="color:#8a96a3;font-size:12px;margin-top:22px">'+esc(SITE_NAME)+' is an independent study resource and is not affiliated with the Pharmacy Examining Board of Canada. Verify clinical and legal information against current references.</p>';
+  h += '</div>';
+  return h;
+}
+
+function emailConfigured(){
+  return !/YOUR_/.test(EMAILJS.serviceId+EMAILJS.templateId+EMAILJS.publicKey);
+}
+
+async function sendEmail(r){
+  const st = $("emailStatus");
+  if(!emailConfigured()){
+    st.className = "status warn";
+    st.textContent = "Email delivery is not set up on this site yet, so your report could not be emailed. Please use Print / Save as PDF below to keep a copy.";
+    return;
+  }
+  st.className = "status pending";
+  st.textContent = "Sending your report to " + student.email + "…";
+  /* Keep the email body within EmailJS size limits by trimming missed-question detail if needed */
+  let html = reportHTML(r,true), n = r.missed.length;
+  while(html.length > 45000 && n > 0){ n = Math.max(0,n-10); html = reportHTML(r,true,n); }
+  try{
+    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        service_id:EMAILJS.serviceId,
+        template_id:EMAILJS.templateId,
+        user_id:EMAILJS.publicKey,
+        template_params:{
+          to_email:student.email,
+          to_name:student.name,
+          subject:"Your PEBC MCQ Practice Exam Report: "+r.correct+"/"+r.total+" ("+r.pct+"%)",
+          score:r.correct+"/"+r.total,
+          report_html:html
+        }
+      })
+    });
+    if(!res.ok) throw new Error(await res.text());
+    st.className = "status ok";
+    st.textContent = "Your report has been emailed to " + student.email + ". If you don't see it, check your spam folder.";
+  }catch(err){
+    st.className = "status warn";
+    st.textContent = "We couldn't send the email. Your full report is shown below. Use Print / Save as PDF to keep a copy.";
+  }
+}
+</script>
+</body>
+</html>
